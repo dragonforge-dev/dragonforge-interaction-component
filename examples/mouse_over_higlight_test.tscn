@@ -1,0 +1,103 @@
+[gd_scene load_steps=14 format=3 uid="uid://csqar41gd2kea"]
+
+[ext_resource type="Script" uid="uid://knfekxabrykm" path="res://addons/dragonforge_interaction_3d/interaction_component_3d.gd" id="1_0tjg6"]
+[ext_resource type="Script" uid="uid://b3hdp2t254h84" path="res://examples/cube.gd" id="1_jx766"]
+[ext_resource type="Shader" uid="uid://deywat3jgvrhd" path="res://addons/dragonforge_interaction_3d/shaders/perfect_outline.gdshader" id="3_kam4o"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_gsffi"]
+sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+ground_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+
+[sub_resource type="Sky" id="Sky_jx766"]
+sky_material = SubResource("ProceduralSkyMaterial_gsffi")
+
+[sub_resource type="Environment" id="Environment_hef6g"]
+background_mode = 2
+sky = SubResource("Sky_jx766")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_ktnsr"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_gsffi"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0tjg6"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_gsffi"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_0tjg6"]
+top_radius = 0.0
+height = 1.0
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_gsffi"]
+height = 1.0
+radius = 0.35
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8asnq"]
+render_priority = 0
+shader = ExtResource("3_kam4o")
+shader_parameter/outline_color = Color(1, 0, 0.984314, 1)
+shader_parameter/outline_width = 3.0
+
+[node name="MouseOver Higlight Test" type="Node3D"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_hef6g")
+
+[node name="Cube" type="StaticBody3D" parent="."]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_jx766")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cube"]
+mesh = SubResource("BoxMesh_ktnsr")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Cube"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.693358, 0)
+mesh = SubResource("SphereMesh_gsffi")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube"]
+shape = SubResource("BoxShape3D_0tjg6")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Cube"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.693, 0)
+shape = SubResource("SphereShape3D_gsffi")
+
+[node name="InteractionComponent3D" type="Node3D" parent="Cube"]
+script = ExtResource("1_0tjg6")
+metadata/_custom_type_script = "uid://knfekxabrykm"
+
+[node name="Cube2" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.41589, 0, 0.593488)
+collision_layer = 2
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cube2"]
+mesh = SubResource("BoxMesh_ktnsr")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Cube2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.693358, 0)
+mesh = SubResource("CylinderMesh_0tjg6")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube2"]
+shape = SubResource("BoxShape3D_0tjg6")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Cube2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.693, 0)
+shape = SubResource("CylinderShape3D_gsffi")
+
+[node name="InteractionComponent3D" type="Node3D" parent="Cube2"]
+script = ExtResource("1_0tjg6")
+interaction_verb = "Open"
+custom_highlight_material = SubResource("ShaderMaterial_8asnq")
+metadata/_custom_type_script = "uid://knfekxabrykm"
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.524992, -0.190974, 0.829405, -0.192815, 0.922477, 0.334451, -0.828979, -0.335506, 0.447471, 1.58776, 1.03266, 1.07733)
+
+[connection signal="mouse_entered" from="Cube2" to="Cube2" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Cube2" to="Cube2" method="_on_mouse_exited"]

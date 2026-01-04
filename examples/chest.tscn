@@ -1,0 +1,95 @@
+[gd_scene load_steps=9 format=3 uid="uid://dh3x37r6cvhqh"]
+
+[ext_resource type="PackedScene" uid="uid://x24ger0hpr5i" path="res://assets/models/dungeon/chest.glb" id="1_ogmn7"]
+[ext_resource type="Script" uid="uid://dud6keeq4cgjg" path="res://examples/chest.gd" id="2_yweks"]
+[ext_resource type="Script" uid="uid://dp6seggysrwjl" path="res://addons/dragonforge_interaction_3d/interaction_area_3d.gd" id="4_hls2i"]
+
+[sub_resource type="Animation" id="Animation_hls2i"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("chest/chest_lid:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_yweks"]
+resource_name = "close"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("chest/chest_lid:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-2.35619, 0, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_xtwqr"]
+resource_name = "open"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("chest/chest_lid:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-2.35619, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_nejca"]
+_data = {
+&"RESET": SubResource("Animation_hls2i"),
+&"close": SubResource("Animation_yweks"),
+&"open": SubResource("Animation_xtwqr")
+}
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_hls2i"]
+radius = 2.0
+
+[node name="Chest" instance=ExtResource("1_ogmn7")]
+script = ExtResource("2_yweks")
+
+[node name="chest" parent="." index="0"]
+layers = 3
+
+[node name="chest_lid" parent="chest" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.564883)
+layers = 3
+
+[node name="StaticBody3D" parent="chest/chest_lid" index="0"]
+collision_layer = 3
+collision_mask = 0
+
+[node name="StaticBody3D" parent="chest" index="1"]
+collision_layer = 3
+collision_mask = 0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="1"]
+libraries = {
+&"": SubResource("AnimationLibrary_nejca")
+}
+
+[node name="InteractionArea3D" type="Area3D" parent="." index="2"]
+collision_mask = 16
+script = ExtResource("4_hls2i")
+interaction_verb = "Open"
+metadata/_custom_type_script = "uid://dp6seggysrwjl"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionArea3D" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CylinderShape3D_hls2i")

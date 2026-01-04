@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3 uid="uid://iqgenm0v7k5"]
+
+[ext_resource type="Script" uid="uid://dfvqq01kc8fde" path="res://addons/dragonforge_interaction_3d/utilities/interaction.gd" id="1_332tt"]
+[ext_resource type="Material" uid="uid://cim6co3oq08vt" path="res://addons/dragonforge_interaction_3d/materials/interactable_highlight.material" id="2_usgri"]
+
+[node name="Interaction" type="Node"]
+script = ExtResource("1_332tt")
+outline_material_3D = ExtResource("2_usgri")

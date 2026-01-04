@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bfb0nivleht10"]
+
+[ext_resource type="Script" uid="uid://dp6seggysrwjl" path="res://addons/dragonforge_interaction_3d/interaction_area_3d.gd" id="1_riead"]
+
+[node name="InteractionArea3D" type="Area3D"]
+script = ExtResource("1_riead")

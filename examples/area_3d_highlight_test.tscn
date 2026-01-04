@@ -1,0 +1,136 @@
+[gd_scene load_steps=10 format=3 uid="uid://cscrfs4d1t1xe"]
+
+[ext_resource type="PackedScene" uid="uid://ttv5kolgxb1x" path="res://assets/models/dungeon/floor_tile_small.gltf.glb" id="1_uauvu"]
+[ext_resource type="PackedScene" uid="uid://mi2qrv1i8m43" path="res://assets/models/dungeon/wall.gltf.glb" id="2_lvuww"]
+[ext_resource type="PackedScene" uid="uid://dh3x37r6cvhqh" path="res://examples/chest.tscn" id="3_lvuww"]
+[ext_resource type="PackedScene" uid="uid://chd5hrrxjgvl5" path="res://examples/chair.tscn" id="4_1nhbu"]
+[ext_resource type="PackedScene" uid="uid://b5h380t7ga118" path="res://examples/knight.tscn" id="5_fcys4"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1nhbu"]
+sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+ground_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+
+[sub_resource type="Sky" id="Sky_fcys4"]
+sky_material = SubResource("ProceduralSkyMaterial_1nhbu")
+
+[sub_resource type="Environment" id="Environment_w4552"]
+background_mode = 2
+sky = SubResource("Sky_fcys4")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_fcys4"]
+
+[node name="Area3D Highlight Test" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_w4552")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Floor" type="Node3D" parent="."]
+
+[node name="floor_tile_small_gltf" parent="Floor" instance=ExtResource("1_uauvu")]
+
+[node name="floor_tile_small_gltf2" parent="Floor" instance=ExtResource("1_uauvu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="floor_tile_small_gltf3" parent="Floor" instance=ExtResource("1_uauvu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+
+[node name="floor_tile_small_gltf4" parent="Floor" instance=ExtResource("1_uauvu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+
+[node name="floor_tile_small_gltf5" parent="Floor" instance=ExtResource("1_uauvu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
+
+[node name="floor_tile_small_gltf6" parent="Floor" instance=ExtResource("1_uauvu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -4)
+
+[node name="floor_tile_small_gltf7" parent="Floor" instance=ExtResource("1_uauvu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -2)
+
+[node name="floor_tile_small_gltf8" parent="Floor" instance=ExtResource("1_uauvu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
+
+[node name="floor_tile_small_gltf9" parent="Floor" instance=ExtResource("1_uauvu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -4)
+
+[node name="floor_tile_small_gltf10" parent="Floor" instance=ExtResource("1_uauvu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -4)
+
+[node name="floor_tile_small_gltf11" parent="Floor" instance=ExtResource("1_uauvu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -2)
+
+[node name="floor_tile_small_gltf12" parent="Floor" instance=ExtResource("1_uauvu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -2)
+
+[node name="floor_tile_small_gltf13" parent="Floor" instance=ExtResource("1_uauvu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 0)
+
+[node name="floor_tile_small_gltf14" parent="Floor" instance=ExtResource("1_uauvu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+
+[node name="floor_tile_small_gltf15" parent="Floor" instance=ExtResource("1_uauvu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 2)
+
+[node name="floor_tile_small_gltf16" parent="Floor" instance=ExtResource("1_uauvu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 2)
+
+[node name="floor_tile_small_gltf17" parent="Floor" instance=ExtResource("1_uauvu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 0)
+
+[node name="floor_tile_small_gltf18" parent="Floor" instance=ExtResource("1_uauvu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+
+[node name="floor_tile_small_gltf19" parent="Floor" instance=ExtResource("1_uauvu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 2)
+
+[node name="floor_tile_small_gltf20" parent="Floor" instance=ExtResource("1_uauvu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 2)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/StaticBody3D"]
+shape = SubResource("WorldBoundaryShape3D_fcys4")
+
+[node name="Walls" type="Node3D" parent="."]
+
+[node name="wall_gltf" parent="Walls" instance=ExtResource("2_lvuww")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -5)
+
+[node name="wall_gltf2" parent="Walls" instance=ExtResource("2_lvuww")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -5)
+
+[node name="wall_gltf3" parent="Walls" instance=ExtResource("2_lvuww")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 3)
+
+[node name="wall_gltf4" parent="Walls" instance=ExtResource("2_lvuww")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 3)
+
+[node name="wall_gltf5" parent="Walls" instance=ExtResource("2_lvuww")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 3, 0, 1)
+
+[node name="wall_gltf6" parent="Walls" instance=ExtResource("2_lvuww")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 3, 0, -3)
+
+[node name="wall_gltf7" parent="Walls" instance=ExtResource("2_lvuww")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -5, 0, 1)
+
+[node name="wall_gltf8" parent="Walls" instance=ExtResource("2_lvuww")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -5, 0, -3)
+
+[node name="Interactables" type="Node3D" parent="."]
+
+[node name="Chest" parent="Interactables" instance=ExtResource("3_lvuww")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -3)
+
+[node name="Chair" parent="Interactables" instance=ExtResource("4_1nhbu")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, -3)
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.592393, -0.697713, 0.402825, 4.20258e-10, 0.5, 0.866026, -0.805649, -0.513027, 0.296196, 2, 5.92854, 0.662174)
+
+[node name="Knight" parent="." instance=ExtResource("5_fcys4")]

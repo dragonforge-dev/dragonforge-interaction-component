@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3 uid="uid://chd5hrrxjgvl5"]
+
+[ext_resource type="PackedScene" uid="uid://bnyqur4jaipwi" path="res://assets/models/dungeon/chair.gltf.glb" id="1_nt06u"]
+[ext_resource type="Script" uid="uid://cr35j3y8fy6wt" path="res://examples/chair.gd" id="2_qj71i"]
+[ext_resource type="Script" uid="uid://dp6seggysrwjl" path="res://addons/dragonforge_interaction_3d/interaction_area_3d.gd" id="4_qj71i"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_mml2v"]
+radius = 1.5
+
+[node name="Chair" instance=ExtResource("1_nt06u")]
+script = ExtResource("2_qj71i")
+
+[node name="chair" parent="." index="0"]
+transform = Transform3D(1.31134e-07, 0, -1, 0, 1, 0, 1, 0, 1.31134e-07, 0, 0, 0)
+
+[node name="InteractionArea3D" type="Area3D" parent="." index="1"]
+collision_layer = 2
+collision_mask = 16
+script = ExtResource("4_qj71i")
+interaction_verb = "Sit"
+metadata/_custom_type_script = "uid://dp6seggysrwjl"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionArea3D" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CylinderShape3D_mml2v")
